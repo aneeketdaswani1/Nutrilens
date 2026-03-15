@@ -1,0 +1,20 @@
+"""
+Inference configuration
+"""
+
+model_path: /models
+device: cuda
+batch_size: 8
+max_latency_ms: 500
+
+# Model versions
+models:
+  detector: food_detector_best.pt
+  classifier: classifier_best.pt
+  portion: portion_estimator_best.pt
+  nutrition: nutrition_mapper_best.pt
+
+# Caching
+cache:
+  enabled: true
+  ttl_hours: 24

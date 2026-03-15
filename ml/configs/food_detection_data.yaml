@@ -1,0 +1,7 @@
+names:
+- food_item
+nc: 1
+path: /Users/aniketdaswani/Desktop/nutrilens/ml/data/raw/food101
+test: images/test
+train: images/train
+val: images/val

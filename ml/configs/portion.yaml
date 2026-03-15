@@ -1,0 +1,53 @@
+model_name: efficientnet_b0
+backbone_pretrained: true
+
+# Architecture
+food_embedding_dim: 64
+bbox_features_dim: 3  # area ratio, aspect ratio
+image_embedding_dim: 256
+
+# Head architecture
+head_features:
+  - 1344  # Input: 256 (image_emb) + 64 (food_emb) + 1024 (backbone features)
+  - 256
+  - 64
+  - 1    # Output: weight in grams
+
+dropout: 0.3
+
+# Loss
+loss_fn: huber
+delta: 30  # Huber loss delta parameter
+
+# Data
+batch_size: 32
+num_workers: 4
+image_size: 224
+
+# Optimizer
+optimizer: AdamW
+lr: 1e-3
+weight_decay: 1e-4
+
+# Scheduler
+scheduler: cosine_annealing
+T_max: 200
+
+# Evaluation metrics
+# Target: MAE < 30g, MAPE < 20%
+mae_threshold: 30
+mape_threshold: 20
+
+# Early stopping
+patience: 15
+metric: mae
+
+# Device
+device: cpu
+mixed_precision: false
+
+# Logging
+log_interval: 50
+save_interval: 5
+project: portion_estimator
+name: portion_v1

@@ -1,0 +1,45 @@
+model_name: efficientnet_b5
+num_classes: 101
+pretrained: true
+
+# Phase 1: Head only training
+head_only_epochs: 5
+head_lr: 1e-3
+
+# Phase 2: Full fine-tune
+finetune_epochs: 50
+backbone_lr: 1e-4
+head_lr: 1e-3
+
+# Scheduler
+scheduler: cosine_annealing_warm_restarts
+T_0: 10
+T_mult: 2
+
+# Regularization
+label_smoothing: 0.1
+mixup_alpha: 0.2
+dropout: 0.4
+
+# Data
+batch_size: 32
+num_workers: 4
+image_size: 224
+
+# Optimizer
+optimizer: AdamW
+weight_decay: 1e-4
+
+# Early stopping
+patience: 12
+metric: accuracy
+
+# Device
+device: cpu
+mixed_precision: false
+
+# Logging
+log_interval: 100
+save_interval: 5
+project: food_classifier
+name: classifier_v1

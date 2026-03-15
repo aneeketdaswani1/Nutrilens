@@ -1,0 +1,62 @@
+# Approach 1: Lookup Table (fast, deterministic)
+lookup_table:
+  source: ml/data/processed/nutrition_per_100g.json
+  enabled: true
+
+# Approach 2: MLP Model (for complex dishes)
+mlp_model:
+  enabled: true
+  input_features: 193  # 64 (food_emb) + 1 (grams) + 128 (image_emb)
+  hidden_layers:
+    - 256
+    - 128
+  output_features: 7  # [calories, protein, carbs, fat, fiber, sugar, sodium]
+  dropout: 0.2
+  
+  # Loss weighting by nutrient
+  loss_weights:
+    calories: 2.0    # Calories weighted 2x
+    protein: 1.0
+    carbs: 1.0
+    fat: 1.0
+    fiber: 1.0
+    sugar: 1.0
+    sodium: 0.5
+
+# Ensemble strategy
+ensemble:
+  use_lookup_as_baseline: true
+  use_mlp_for_correction: true
+  correction_factor_threshold: 0.15
+
+# Data
+batch_size: 32
+num_workers: 4
+
+# Optimizer
+optimizer: AdamW
+lr: 1e-3
+weight_decay: 1e-4
+
+# Scheduler
+scheduler: cosine_annealing
+T_max: 100
+
+# Evaluation targets
+# Calorie MAPE < 15%, Macro MAPE < 20%
+calorie_mape_target: 15
+macro_mape_target: 20
+
+# Early stopping
+patience: 10
+metric: mape
+
+# Device
+device: cpu
+mixed_precision: false
+
+# Logging
+log_interval: 50
+save_interval: 5
+project: nutrition_mapper
+name: mapper_v1

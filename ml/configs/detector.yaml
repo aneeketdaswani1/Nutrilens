@@ -1,0 +1,39 @@
+model: yolov8m.pt  # YOLOv8 medium (pretrained on COCO)
+data: ml/configs/food_detection_data.yaml
+
+# Training
+epochs: 100
+imgsz: 640
+batch: 16
+patience: 15
+
+# Optimizer
+lr0: 0.001
+optimizer: AdamW
+
+# Augmentation
+augment: true
+mosaic: 1.0
+mixup: 0.3
+degrees: 15
+translate: 0.2
+scale: 0.5
+flipud: 0.0
+fliplr: 0.5
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+
+# Device
+device: cpu  # GPU ID, or 'cpu' for CPU training
+
+# Logging
+save: true
+save_period: 5
+project: food_detector
+name: detector_v1
+
+# Validation
+val: true
+conf: 0.25
+iou: 0.6
